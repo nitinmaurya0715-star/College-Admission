@@ -1,0 +1,134 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | ABC College{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <div class="dashboard-top">
+        <div>
+            <span class="dashboard-label">STUDENT PORTAL</span>
+            <h1>Welcome, {{ student.first_name|default:student.username }} 👋</h1>
+            <p>Here's what's happening with your student account.</p>
+        </div>
+
+        <a href="{% url 'admission' %}" class="dashboard-apply-btn">
+            + Apply for Admission
+        </a>
+    </div>
+
+    <div class="dashboard-profile">
+        <div class="profile-avatar">
+            {{ student.first_name|default:student.username|first|upper }}
+        </div>
+
+        <div class="profile-details">
+            <h2>{{ student.first_name|default:student.username }}</h2>
+            <p>{{ student.email }}</p>
+            <span class="profile-tag">Registered Student</span>
+        </div>
+
+        <div class="profile-account">
+            <span>ACCOUNT STATUS</span>
+            <strong>Active</strong>
+        </div>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon blue-icon">🎓</div>
+            <div>
+                <p>My Course</p>
+                <h3>Not Assigned</h3>
+                <span>Course details will appear here</span>
+            </div>
+        </div>
+
+        
+<div class="dashboard-card">
+    <div class="dashboard-icon orange-icon">📋</div>
+
+    <div>
+        <p>Admission Status</p>
+
+        {% if admission %}
+            <h3>{{ admission.status }}</h3>
+            <span>{{ admission.course }}</span>
+        {% else %}
+            <h3>Not Applied</h3>
+            <span>Please apply for admission</span>
+        {% endif %}
+    </div>
+</div>
+
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon green-icon">📚</div>
+            <div>
+                <p>Study Materials</p>
+                <h3>Coming Soon</h3>
+                <span>Learning resources</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-bottom">
+
+        <div class="dashboard-panel">
+            <div class="panel-heading">
+                <h3>Recent Activities</h3>
+                <span>YOUR ACTIVITY</span>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div>
+                    <strong>Account Created</strong>
+                    <p>Your student account is ready.</p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-dot"></div>
+                <div>
+                    <strong>Student Portal</strong>
+                    <p>You can now access your dashboard.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <div class="panel-heading">
+                <h3>Quick Actions</h3>
+                <span>SHORTCUTS</span>
+            </div>
+
+            <a href="{% url 'admission' %}" class="quick-action">
+                <span>📝</span>
+                <div>
+                    <strong>Apply for Admission</strong>
+                    <p>Submit your college application</p>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+
+            <a href="{% url 'courses' %}" class="quick-action">
+                <span>🎓</span>
+                <div>
+                    <strong>Explore Courses</strong>
+                    <p>Discover available programmes</p>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

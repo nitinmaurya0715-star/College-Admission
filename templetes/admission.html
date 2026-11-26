@@ -1,0 +1,114 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admission | ABC College{% endblock %}
+
+{% block content %}
+
+<section class="admission-hero">
+    <span>JOIN ABC COLLEGE</span>
+    <h1>Start Your Admission Journey</h1>
+    <p>Take the first step towards your bright future.</p>
+</section>
+
+<section class="admission-form-section">
+
+    <div class="admission-info">
+        <span class="section-tag">ADMISSIONS OPEN</span>
+        <h2>Your Future Starts Here</h2>
+        <p>
+            Apply to ABC College and take the next step
+            towards your academic and professional goals.
+        </p>
+
+        <div class="admission-benefit">
+            <span>✓</span>
+            Quality Education
+        </div>
+
+        <div class="admission-benefit">
+            <span>✓</span>
+            Experienced Faculty
+        </div>
+
+        <div class="admission-benefit">
+            <span>✓</span>
+            Career Opportunities
+        </div>
+    </div>
+
+    <div class="admission-form-card">
+        <h2>Admission Enquiry Form</h2>
+        {% if success %}
+    <div class="success-message">
+        Your application has been submitted successfully!
+    </div>
+{% endif %}
+        <p>Fill in your details to get started.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Select Course</label>
+                <select name="course" required>
+                    <option value="">Choose a course</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Business Studies">Business Studies</option>
+                    <option value="Arts & Humanities">Arts & Humanities</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address" rows="3"
+                          placeholder="Enter your address" required></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Submit Application
+            </button>
+        </form>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Courses | ABC College{% endblock %}
+
+{% block content %}
+
+<!-- Courses Hero -->
+<section class="courses-hero">
+    <span>EXPLORE YOUR FUTURE</span>
+    <h1>Our Academic Programs</h1>
+    <p>Discover courses that help you build knowledge, skills and a successful career.</p>
+</section>
+
+<!-- Courses List -->
+<section class="all-courses">
+
+    <div class="section-heading">
+        <span class="section-tag">WHAT WE OFFER</span>
+        <h2>Explore Our Courses</h2>
+        <p>Choose the right program for your future.</p>
+    </div>
+
+    <div class="all-course-container">
+
+        <div class="all-course-card">
+            <img src="/static/images/computer Science.png" alt="Computer Science">
+            <div class="all-course-info">
+                <span>TECHNOLOGY</span>
+                <h3>Computer Science</h3>
+                <p>Learn programming, computer systems, software development and modern technologies.</p>
+                <a href="{% url 'admission' %}" class="primary-btn">Apply Now</a>
+            </div>
+        </div>
+
+        <div class="all-course-card">
+            <img src="/static/images/Bussiness.jpg" alt="Business Studies">
+            <div class="all-course-info">
+                <span>MANAGEMENT</span>
+                <h3>Business Studies</h3>
+                <p>Develop business knowledge, communication, leadership and management skills.</p>
+                <a href="{% url 'admission' %}" class="primary-btn">Apply Now</a>
+            </div>
+        </div>
+
+        <div class="all-course-card">
+            <img src="/static/images/Art.jpg" alt="Arts and Humanities">
+            <div class="all-course-info">
+                <span>HUMANITIES</span>
+                <h3>Arts & Humanities</h3>
+                <p>Explore creativity, culture, literature, history and human society.</p>
+                <a href="{% url 'admission' %}" class="primary-btn">Apply Now</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

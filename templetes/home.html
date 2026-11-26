@@ -1,0 +1,184 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | ABC College{% endblock %}
+
+{% block content %}
+
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tag">WELCOME TO ABC COLLEGE</span>
+
+        <h1>
+            Shape Your Future With
+            <span>Quality Education</span>
+        </h1>
+
+        <p>
+            Discover your potential, explore new opportunities
+            and build a successful career with ABC College.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'admission' %}" class="primary-btn">
+                Apply for Admission
+            </a>
+
+            <a href="{% url 'courses' %}" class="secondary-btn">
+                Explore Courses
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="/static/images/college admission.png"
+             alt="ABC College Campus">
+    </div>
+</section>
+
+
+<!-- About College Section -->
+<section class="about-section">
+
+    <div class="about-image">
+        <img src="/static/images/college admission.png"
+             alt="ABC College Campus">
+    </div>
+
+    <div class="about-content">
+        <span class="section-tag">ABOUT OUR COLLEGE</span>
+
+        <h2>Building Bright Futures Through Quality Education</h2>
+
+        <p>
+            ABC College is committed to providing quality education
+            and creating opportunities for students to learn, grow
+            and achieve their career goals.
+        </p>
+
+        <div class="about-features">
+            <div>
+                <h3>Our Vision</h3>
+                <p>To inspire students to become knowledgeable,
+                confident and responsible individuals.</p>
+            </div>
+
+            <div>
+                <h3>Our Mission</h3>
+                <p>To provide a supportive learning environment
+                with academic excellence and practical skills.</p>
+            </div>
+        </div>
+
+        <a href="{% url 'about' %}" class="primary-btn">
+            Learn More About Us
+        </a>
+    </div>
+
+</section>
+
+
+<!-- Why Choose ABC College -->
+<section class="why-section">
+
+    <div class="section-heading">
+        <span class="section-tag">WHY CHOOSE US</span>
+        <h2>Why Students Choose ABC College</h2>
+        <p>We provide the right environment to learn, grow and succeed.</p>
+    </div>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <div class="why-icon">🎓</div>
+            <h3>Experienced Faculty</h3>
+            <p>Learn from knowledgeable teachers who guide you towards academic success.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🏫</div>
+            <h3>Modern Infrastructure</h3>
+            <p>Explore a supportive learning environment with modern facilities.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">💼</div>
+            <h3>Career Opportunities</h3>
+            <p>Develop practical skills and prepare yourself for future opportunities.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- Popular Courses Section -->
+<section class="courses-section">
+
+    <div class="section-heading">
+        <span class="section-tag">EXPLORE OUR PROGRAMS</span>
+        <h2>Our Popular Courses</h2>
+        <p>Choose the right course and take a step towards your future.</p>
+    </div>
+
+    <div class="course-container">
+
+        <!-- Computer Science -->
+        <div class="course-card">
+            <div class="course-image">
+                <img src="/static/images/computer Science.png"
+                     alt="Computer Science">
+            </div>
+            <div class="course-info">
+                <span class="course-category">TECHNOLOGY</span>
+                <h3>Computer Science</h3>
+                <p>Learn programming, technology and software development.</p>
+                <a href="{% url 'courses' %}">Explore Course →</a>
+            </div>
+        </div>
+
+        <!-- Business Studies -->
+        <div class="course-card">
+            <div class="course-image">
+                <img src="/static/images/Bussiness.jpg"
+                     alt="Business Studies">
+            </div>
+            <div class="course-info">
+                <span class="course-category">MANAGEMENT</span>
+                <h3>Business Studies</h3>
+                <p>Develop business knowledge and management skills.</p>
+                <a href="{% url 'courses' %}">Explore Course →</a>
+            </div>
+        </div>
+
+        <!-- Arts and Humanities -->
+        <div class="course-card">
+            <div class="course-image">
+                <img src="/static/images/Art.jpg"
+                     alt="Arts and Humanities">
+            </div>
+            <div class="course-info">
+                <span class="course-category">HUMANITIES</span>
+                <h3>Arts & Humanities</h3>
+                <p>Explore creativity, culture and human society.</p>
+                <a href="{% url 'courses' %}">Explore Course →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="admission-section">
+    <h2>Start Your Journey Today!</h2>
+    <p>Take the first step towards your bright future.</p>
+    <a href="{% url 'admission' %}" class="primary-btn">
+        Apply Now
+    </a>
+</section>
+
+</section>
+
+
+{% endblock %}

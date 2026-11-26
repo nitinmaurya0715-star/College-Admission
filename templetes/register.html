@@ -1,0 +1,70 @@
+    
+{% extends 'base.html' %}
+
+{% block title %}Register | ABC College{% endblock %}
+
+{% block content %}
+
+<section class="register-hero">
+    <span>JOIN ABC COLLEGE</span>
+    <h1>Create Your Account</h1>
+    <p>Register today and begin your academic journey with us.</p>
+</section>
+
+<section class="register-section">
+
+    <div class="register-card">
+
+        <div class="register-icon">🎓</div>
+
+        <h2>Student Registration</h2>
+        <p class="register-subtitle">Fill in your details to create an account.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Create a password" required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password"
+                       placeholder="Confirm your password" required>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Create Account
+            </button>
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login Now</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
